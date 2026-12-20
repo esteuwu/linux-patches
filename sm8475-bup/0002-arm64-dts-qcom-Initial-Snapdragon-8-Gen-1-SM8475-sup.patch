@@ -1,7 +1,7 @@
-From 299928156706a996856010c8c687bc2597316ea9 Mon Sep 17 00:00:00 2001
+From d783baa3b02e7eefcb052c611bb93981b59ce60e Mon Sep 17 00:00:00 2001
 From: Esteban Urrutia <esteuwu@proton.me>
 Date: Sat, 16 May 2026 18:10:14 -0400
-Subject: [PATCH 2/7] arm64: dts: qcom: Initial Snapdragon 8+ Gen 1 (SM8475)
+Subject: [PATCH 2/3] arm64: dts: qcom: Initial Snapdragon 8+ Gen 1 (SM8475)
  support
 
 The Snapdragon 8+ Gen 1 SoC sits somewhere in between the SM8450 and the SM8550.
@@ -13,26 +13,23 @@ This SoC is used in motorola-bronco. Add support for it using the SM8450 dts as 
 
 diff --git a/arch/arm64/boot/dts/qcom/sm8475.dtsi b/arch/arm64/boot/dts/qcom/sm8475.dtsi
 new file mode 100644
-index 000000000000..a3258588af6f
+index 000000000000..b7b22679a6c6
 --- /dev/null
 +++ b/arch/arm64/boot/dts/qcom/sm8475.dtsi
 @@ -0,0 +1,176 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Device tree source for the Qualcomm Snapdragon 8+ Gen 1 SoC,
-+ * which inherits most of its resources from the SM8450 device tree source
-+ * and some of its peripherals from the Snapdragon 8 Gen 2 (SM8550) SoC.
++ * Device tree source for the Snapdragon 8+ Gen 1 SoC
 + *
 + * Copyright (c) 2026 Esteban Urrutia <esteuwu@proton.me>
 + */
 +
 +#include "sm8450.dtsi"
 +
-+/* Delete redefined nodes */
 +/delete-node/ &gpu_opp_table;
 +/delete-node/ &ufs_mem_phy;
 +
-+/* Delete non-applicable reserved memory nodes */
++/* OEM VM memory is not reserved in SM8475 */
 +/delete-node/ &oem_vm_mem;
 +
 +&camcc {
@@ -128,7 +125,6 @@ index 000000000000..a3258588af6f
 +
 +&soc {
 +	ufs_mem_phy: phy@1d80000 {
-+		/* ufs_mem_phy was taken from SM8450. All values are identical except for both compatible and reg. */
 +		compatible = "qcom,sm8475-qmp-ufs-phy";
 +		reg = <0 0x01d80000 0 0x2000>;
 +
@@ -150,10 +146,9 @@ index 000000000000..a3258588af6f
 +};
 +
 +&swr0 {
-+	/* SM8475 has an additional undocumented din port on swr0 */
++	/* Additional undocumented din port */
 +	qcom,din-ports = <3>;
 +
-+	/* Adapted from SM8450 */
 +	qcom,ports-sinterval-low =	/bits/ 8 <0x07 0x1f 0x3f 0x07 0x1f 0x3f 0x0f 0x0f 0xff>;
 +	qcom,ports-offset1 =		/bits/ 8 <0x01 0x02 0x0c 0x06 0x12 0x0d 0x07 0x0a 0xff>;
 +	qcom,ports-offset2 =		/bits/ 8 <0xff 0x00 0x1f 0xff 0x00 0x1f 0x00 0x00 0xff>;
@@ -166,10 +161,9 @@ index 000000000000..a3258588af6f
 +};
 +
 +&swr1 {
-+	/* SM8475 has an undocumented din port on swr1 */
++	/* Undocumented din port */
 +	qcom,din-ports = <1>;
 +
-+	/* Adapted from SM8450 */
 +	qcom,ports-sinterval =		/bits/ 16 <0x03 0x3f 0x1f 0x07 0x00 0x18f 0xff>;
 +	qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x0b 0x01 0x00 0x00 0xff>;
 +	qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x0b 0x00 0x00 0x00 0xff>;
@@ -180,6 +174,12 @@ index 000000000000..a3258588af6f
 +	qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0x00 0x00 0xff>;
 +	qcom,ports-lane-control =	/bits/ 8 <0x01 0x00 0x00 0x00 0x00 0x00 0xff>;
 +};
++
++/*
++ * For gpio98, SM8475 specifies pll_clk as function3 while SM8450 does not.
++ * This would mean a different driver would have to be used for &tlmm.
++ * However, pll_clk is a debug mux output which doesn't get used in practice, so leave it as is.
++ */
 +
 +&usb_1_hsphy {
 +	compatible = "qcom,sm8475-snps-eusb2-phy", "qcom,sm8550-snps-eusb2-phy";
@@ -194,5 +194,5 @@ index 000000000000..a3258588af6f
 +	compatible = "qcom,sm8475-videocc";
 +};
 -- 
-2.55.0
+2.56.1
 

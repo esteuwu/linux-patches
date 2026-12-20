@@ -1,38 +1,13 @@
-# Linux kernel patches
-
-Focused on:
-- SM8450 QoL changes
-- SM8475 bringup
-- motorola-bronco bringup
-
-Patches are separated as follows:
-
-## Accepted/Sent
-- accepted: Patches in [next](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/), will be checked when they arrive in [mainline](https://github.com/torvalds/linux)
-- b4/pm8350b-ldo: Patches for supporting the PM8350B LDO
+# Work in progress
+- b4/nt37703-bup: Patches to support the panel found in motorola-bronco
   - v1 sent upstream, 0/2 reviewed
+- b4/ps5169-bup: Patches to support the redriver found in motorola-bronco
+  - v3 sent upstream, 0/2 reviewed
 - b4/sm8450-ipa: Patches to get IPA (modem) working
   - v1 sent upstream, 0/3 reviewed
-- b4/sm8450-qol-dispcc: Patches to get a flickerless boot in SM8475
-  - v3 sent upstream, 3/3 reviewed
-- b4/sm8450-qol-qmp: Patches modifying phy-qcom-qmp-combo source code
-  - v2 sent upstream, 1/2 reviewed
-- b4/sm8475-bup-pcie: Patches to bringup SM8475 PCIe0 PHY
-  - v2 sent upstream, 3/3 reviewed
-- b4/sm8475-bup-usbss: Patches to bringup SM8475 QMP USB PHY
-  - v3 sent upstream, 1/2 reviewed
 
-## Work area
-
-<!--
-I do NOT authorize the upstreaming of patches that fall into this category.
-They aren't signed off for a reason.
-If I find traces of my patches in LKML YOU WILL NEVER HEAR THE END OF IT.
--->
-
-- bronco-bup: Bringup for Motorola ThinkPhone by motorola
-  - Not sent upstream yet, pending
-- sm8475-bup: Device tree and (some) peripherals bringup for SM8475 SoC
-  - Not sent upstream yet, pending
-- unsorted: Various patches for various things
-  - Not sent upstream yet, pending
+# Done
+- accepted: Patches in [next](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/),
+will be checked when they arrive in [mainline](https://github.com/torvalds/linux)
+- b4/sm8475-pmic-glink: Patches to add pmic-glink bindings for SM8475
+  - v3 sent upstream, 1/1 reviewed

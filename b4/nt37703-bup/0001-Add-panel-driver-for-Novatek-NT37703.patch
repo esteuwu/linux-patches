@@ -1,0 +1,43 @@
+From 29ba229668e9a244ec514d9af3bb6e94559962a7 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Tue, 1 Dec 2026 09:07:39 -0300
+Subject: [PATCH 1/3] Add panel driver for Novatek NT37703
+
+This series adds a driver and bindings for panels based on this display
+driver IC.
+Initial support is added for the Tianma "v2" panel found in the Motorola
+ThinkPhone by motorola.
+This panel has no model number and is only identified with versions.
+There seem to exist three versions of Tianma panels: v0 (no version), v1
+and v2.
+Only v2 has been able to be tested.
+The added driver should in theory make it fairly easy to add new panels
+in the future.
+I tried to be as careful as possible with that.
+
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+
+---
+Changes in v2:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v1: https://patch.msgid.link/20260811-nt37703-bup-v1-0-34ad42b064a3@proton.me
+
+--- b4-submit-tracking ---
+# This section is used internally by b4 prep for tracking purposes.
+{
+  "series": {
+    "revision": 2,
+    "change-id": "20261201-nt37703-bup-20a5b3257899",
+    "prefixes": [],
+    "presubject": "",
+    "history": {
+      "v1": [
+        "20260811-nt37703-bup-v1-0-34ad42b064a3@proton.me"
+      ]
+    }
+  }
+}
+-- 
+2.56.1
+

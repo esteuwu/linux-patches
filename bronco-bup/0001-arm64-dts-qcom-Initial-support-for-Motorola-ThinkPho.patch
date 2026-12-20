@@ -1,4 +1,4 @@
-From c453f5911434f21fede3f1152c083291d307c4b0 Mon Sep 17 00:00:00 2001
+From 476a7e00a48b40ffd0bd02ae3365d436bfc5bfad Mon Sep 17 00:00:00 2001
 From: Esteban Urrutia <esteuwu@proton.me>
 Date: Sat, 16 May 2026 13:19:20 -0400
 Subject: [PATCH 1/5] arm64: dts: qcom: Initial support for Motorola ThinkPhone
@@ -34,15 +34,15 @@ Audio and everything else is in the works.
 The modem seems to be waiting for something else (most likely IPA), even after being given proper firmware and persist files? I'm currently investigating that as well.
 ---
  arch/arm64/boot/dts/qcom/Makefile             |    1 +
- .../boot/dts/qcom/sm8475-motorola-bronco.dts  | 1460 +++++++++++++++++
- 2 files changed, 1461 insertions(+)
+ .../boot/dts/qcom/sm8475-motorola-bronco.dts  | 1496 +++++++++++++++++
+ 2 files changed, 1497 insertions(+)
  create mode 100644 arch/arm64/boot/dts/qcom/sm8475-motorola-bronco.dts
 
 diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index e05414290d8e..5adee233b49e 100644
+index 19310879349d..ab695d5f0512 100644
 --- a/arch/arm64/boot/dts/qcom/Makefile
 +++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -380,6 +380,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8450-qrd.dtb
+@@ -472,6 +472,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8450-qrd.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= sm8450-samsung-r0q.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= sm8450-sony-xperia-nagara-pdx223.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= sm8450-sony-xperia-nagara-pdx224.dtb
@@ -52,10 +52,10 @@ index e05414290d8e..5adee233b49e 100644
  sm8550-hdk-display-card-rear-camera-card-dtbs	:= sm8550-hdk.dtb sm8550-hdk-display-card.dtbo sm8550-hdk-rear-camera-card.dtbo
 diff --git a/arch/arm64/boot/dts/qcom/sm8475-motorola-bronco.dts b/arch/arm64/boot/dts/qcom/sm8475-motorola-bronco.dts
 new file mode 100644
-index 000000000000..c38432a9259f
+index 000000000000..2ce600f7d085
 --- /dev/null
 +++ b/arch/arm64/boot/dts/qcom/sm8475-motorola-bronco.dts
-@@ -0,0 +1,1460 @@
+@@ -0,0 +1,1496 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Device tree for the Motorola ThinkPhone by motorola,
@@ -86,6 +86,24 @@ index 000000000000..c38432a9259f
 +/delete-node/ &trust_ui_vm_qrtr;
 +/delete-node/ &trust_ui_vm_swiotlb;
 +/delete-node/ &trust_ui_vm_vblk0_ring;
++
++/* Delete unused memory nodes */
++/delete-node/ &camera_mem;
++/delete-node/ &cdsp_secure_heap;
++/delete-node/ &cpusys_vm_mem;
++/delete-node/ &cvp_mem;
++/delete-node/ &global_sync_mem;
++/delete-node/ &hyp_reserved_mem;
++/delete-node/ &ipa_gsi_mem;
++/delete-node/ &spss_region_mem;
++/delete-node/ &spu_modem_shared_mem;
++/delete-node/ &spu_tz_shared_mem;
++/delete-node/ &uefi_log_mem;
++/delete-node/ &video_mem;
++/delete-node/ &xbl_dt_log_mem;
++/delete-node/ &xbl_ramdump_mem;
++/delete-node/ &xbl_sc_mem2;
++/delete-node/ &xbl_sc_mem;
 +
 +/ {
 +	model = "bronco";
@@ -129,7 +147,7 @@ index 000000000000..c38432a9259f
 +	};
 +
 +	pmic-glink {
-+		compatible = "qcom,sm8475-pmic-glink", "qcom,pmic-glink";
++		compatible = "qcom,sm8475-pmic-glink", "qcom,sm8450-pmic-glink", "qcom,pmic-glink";
 +		#address-cells = <1>;
 +		#size-cells = <0>;
 +		orientation-gpios = <&tlmm 91 GPIO_ACTIVE_HIGH>;
@@ -161,7 +179,7 @@ index 000000000000..c38432a9259f
 +				port@2 {
 +					reg = <2>;
 +					pmic_glink_sbu: endpoint {
-+						remote-endpoint = <&was4780c_endpoint>;
++						remote-endpoint = <&fsa4480_endpoint>;
 +					};
 +				};
 +			};
@@ -714,8 +732,17 @@ index 000000000000..c38432a9259f
 +		};
 +
 +		vreg_s3e_2p2: smps3 {
-+			regulator-min-microvolt = <300000>;
++			/*
++			 * Downstream specifies a minimum voltage of 300 mV, but that's nowhere near enough for the WCN6856's iPA to work.
++			 * However, the downstream driver specifies a fixed voltage of 2200 mV, so use that as the minimum voltage instead.
++			 */
++			regulator-min-microvolt = <2200000>;
 +			regulator-max-microvolt = <2352000>;
++			/*
++			 * TODO: Add iPA supply on somewhere (?) instead of leaving the regulator always on.
++			 * This has to be done for now, otherwise the iPA won't work.
++			 */
++			regulator-always-on;
 +		};
 +
 +		vreg_l1e_0p8: ldo1 {
@@ -860,6 +887,10 @@ index 000000000000..c38432a9259f
 +	status = "okay";
 +};
 +
++&gpu_micro_code_mem {
++	reg = <0x0 0x8b91a000 0x0 0x1000>;
++};
++
 +&gpu_zap_shader {
 +	firmware-name = "qcom/sm8475/motorola/bronco/a730_zap.mbn";
 +};
@@ -879,9 +910,10 @@ index 000000000000..c38432a9259f
 +		orientation-switch;
 +		retimer-switch;
 +
-+		parade,dp-eq-level = <0>;     /* 2   dB */
-+		parade,usb-rx-eq-level = <0>; /* 5.2 dB */
-+		parade,usb-tx-eq-level = <0>; /* 2   dB */
++		parade,dp-eq-db     = <2 0>; /* 2   dB */
++		parade,usb-rx-eq-db = <5 2>; /* 5.2 dB */
++		parade,usb-tx-eq-db = <2 0>; /* 2   dB */
++
 +		parade,fine-tune-lfps-swing;
 +
 +		ports {
@@ -904,15 +936,15 @@ index 000000000000..c38432a9259f
 +		};
 +	};
 +
-+	was4780c@42 {
-+		compatible = "willsemi,was4780c", "fcs,fsa4480";
++	fsa4480@42 {
++		compatible = "fcs,fsa4480";
 +		reg = <0x42>;
 +		vcc-supply = <&vreg_bob>;
 +		interrupts-extended = <&tlmm 7 IRQ_TYPE_LEVEL_LOW>;
 +		mode-switch;
 +		orientation-switch;
 +		port {
-+			was4780c_endpoint: endpoint {
++			fsa4480_endpoint: endpoint {
 +				remote-endpoint = <&pmic_glink_sbu>;
 +				data-lanes = <0 1>;
 +			};
@@ -957,6 +989,10 @@ index 000000000000..c38432a9259f
 +	qcom,gsi-loader = "self";
 +};
 +
++&ipa_fw_mem {
++	reg = <0x0 0x8b900000 0x0 0x8568>;
++};
++
 +&mdss {
 +	status = "okay";
 +};
@@ -974,7 +1010,7 @@ index 000000000000..c38432a9259f
 +	vdda-supply = <&vreg_l10c_1p2>;
 +
 +	panel@0 {
-+		compatible = "motorola,bronco-tianma-v2-nt37703";
++		compatible = "motorola,bronco-tianma-v2-nt37703", "novatek,nt37703";
 +		reg = <0>;
 +
 +		/*
@@ -1517,5 +1553,5 @@ index 000000000000..c38432a9259f
 +	qcom,dmic-sample-rate = <600000>;
 +};
 -- 
-2.55.0
+2.56.1
 

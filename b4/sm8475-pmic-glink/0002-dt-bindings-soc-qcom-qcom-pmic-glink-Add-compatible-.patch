@@ -1,0 +1,34 @@
+From 127acd224fa1665c263e9ee0a754eb9808539c6b Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Wed, 1 Jul 2026 23:08:21 -0400
+Subject: [PATCH 2/2] dt-bindings: soc: qcom: qcom,pmic-glink: Add compatible
+ string for SM8475
+
+SM8475 is compatible with SM8450 with respect to pmic-glink support.
+Add a compatible string for SM8475 using SM8450 as a fallback.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+---
+ .../devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml        | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+index 8ca057c4e3e6..7013f020ac61 100644
+--- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
++++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+@@ -44,6 +44,11 @@ properties:
+               - xiaomi,taoyao-pmic-glink
+           - const: qcom,qcm6490-pmic-glink
+           - const: qcom,pmic-glink
++      - items:
++          - enum:
++              - qcom,sm8475-pmic-glink
++          - const: qcom,sm8450-pmic-glink
++          - const: qcom,pmic-glink
+       - items:
+           - enum:
+               - qcom,eliza-pmic-glink
+-- 
+2.56.1
+

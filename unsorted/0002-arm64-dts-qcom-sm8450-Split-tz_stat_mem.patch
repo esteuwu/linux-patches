@@ -1,0 +1,42 @@
+From ceeee351d2ecbd9d6db08dd416bb638c16af04a5 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Thu, 13 Aug 2026 17:33:41 -0400
+Subject: [PATCH 2/2] arm64: dts: qcom: sm8450: Split tz_stat_mem
+
+Some of the memory ranges protected by the hypervisor are:
+1. 0xe880_0000 - 0xe88c_0000
+2. 0xe88c_0000 - 0xe88c_1000
+3. 0xe88c_1000 - 0xe88c_2000
+4. 0xe88c_3000 - 0xe88d_c000
+5. 0xe88d_c000 - 0xe88d_e000
+6. 0xe88d_e000 - 0xe890_0000
+
+0xe88c_2000 - 0xe88c_3000 is not protected.
+Split tz_stat_mem into tz_stat_mem and tz_stat_mem2 to reflect this.
+
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+---
+ arch/arm64/boot/dts/qcom/sm8450.dtsi | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8450.dtsi b/arch/arm64/boot/dts/qcom/sm8450.dtsi
+index 8f84668169fd..ebb3d1d2ec78 100644
+--- a/arch/arm64/boot/dts/qcom/sm8450.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8450.dtsi
+@@ -788,7 +788,12 @@ trust_ui_vm_swiotlb: memory@e5600000 {
+ 		};
+ 
+ 		tz_stat_mem: memory@e8800000 {
+-			reg = <0x0 0xe8800000 0x0 0x100000>;
++			reg = <0x0 0xe8800000 0x0 0xc2000>;
++			no-map;
++		};
++
++		tz_stat_mem2: memory@e88c3000 {
++			reg = <0x0 0xe88c3000 0x0 0x3d000>;
+ 			no-map;
+ 		};
+ 
+-- 
+2.56.1
+

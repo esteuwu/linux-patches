@@ -1,7 +1,7 @@
-From 86627d3e37e89c26dd76e09f3bfdd4607abb5394 Mon Sep 17 00:00:00 2001
+From c3df76c92a97da92dcf5ce93e4fd2c68af1c691d Mon Sep 17 00:00:00 2001
 From: Esteban Urrutia <esteuwu@proton.me>
 Date: Sat, 16 May 2026 21:05:35 -0400
-Subject: [PATCH 3/7] soc: qcom: pd-mapper: Add support for SM8475
+Subject: [PATCH 3/3] soc: qcom: pd-mapper: Add support for SM8475
 
 This SoC has a similar PD to the one present in SM8350/8450, but different nonetheless.
 ---
@@ -9,10 +9,10 @@ This SoC has a similar PD to the one present in SM8350/8450, but different nonet
  1 file changed, 12 insertions(+)
 
 diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
-index 64ca99d7fad9..a1fd06aea77b 100644
+index e38647f3d7fd..e4f1066984c9 100644
 --- a/drivers/soc/qcom/qcom_pd_mapper.c
 +++ b/drivers/soc/qcom/qcom_pd_mapper.c
-@@ -596,6 +596,17 @@ static const struct qcom_pdm_domain_data *sm8350_domains[] = {
+@@ -603,6 +603,17 @@ static const struct qcom_pdm_domain_data *sm8350_domains[] = {
  	NULL,
  };
  
@@ -30,7 +30,7 @@ index 64ca99d7fad9..a1fd06aea77b 100644
  static const struct qcom_pdm_domain_data *sm8550_domains[] = {
  	&adsp_audio_pd,
  	&adsp_root_pd,
-@@ -660,6 +671,7 @@ static const struct of_device_id qcom_pdm_domains[] __maybe_unused = {
+@@ -669,6 +680,7 @@ static const struct of_device_id qcom_pdm_domains[] __maybe_unused = {
  	{ .compatible = "qcom,sm8250", .data = sm8250_domains, },
  	{ .compatible = "qcom,sm8350", .data = sm8350_domains, },
  	{ .compatible = "qcom,sm8450", .data = sm8350_domains, },
@@ -39,5 +39,5 @@ index 64ca99d7fad9..a1fd06aea77b 100644
  	{ .compatible = "qcom,sm8650", .data = sm8550_domains, },
  	{ .compatible = "qcom,sm8750", .data = sm8550_domains, },
 -- 
-2.55.0
+2.56.1
 

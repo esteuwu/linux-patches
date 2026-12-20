@@ -1,0 +1,49 @@
+From a5fbb79287f6985cc800523abb924c6d8f42cf8d Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Tue, 1 Dec 2026 09:12:19 -0300
+Subject: [PATCH 1/2] Support for pmic-glink in SM8475
+
+This series adds a compatible string for pmic-glink in SM8475 in
+dt-bindings using SM8450 as a fallback to provide support for it.
+
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+
+---
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://patch.msgid.link/20260802-sm8475-pmic-glink-v3-1-45216e6ec572@proton.me
+
+Changes in v3:
+- Drop patch modifying ucsi_glink (redundant)
+  - Use SM8450 compatible as a fallback instead
+- Link to v2: https://patch.msgid.link/20260731-sm8475-pmic-glink-v2-0-28c04928ef22@proton.me
+
+Changes in v2:
+- Apply suggestions from Krzysztof
+- Link to v1: https://patch.msgid.link/20260729-sm8475-pmic-glink-v1-0-c2e1967c04de@proton.me
+
+--- b4-submit-tracking ---
+# This section is used internally by b4 prep for tracking purposes.
+{
+  "series": {
+    "revision": 4,
+    "change-id": "20261201-sm8475-pmic-glink-35a399b3f99f",
+    "prefixes": [],
+    "presubject": "",
+    "history": {
+      "v1": [
+        "20260729-sm8475-pmic-glink-v1-0-c2e1967c04de@proton.me"
+      ],
+      "v2": [
+        "20260731-sm8475-pmic-glink-v2-0-28c04928ef22@proton.me"
+      ],
+      "v3": [
+        "20260802-sm8475-pmic-glink-v3-1-45216e6ec572@proton.me"
+      ]
+    }
+  }
+}
+-- 
+2.56.1
+

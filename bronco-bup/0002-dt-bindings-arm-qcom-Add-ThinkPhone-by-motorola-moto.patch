@@ -1,0 +1,32 @@
+From bc6c6e5a0a1a8c10477d310095a4409082462733 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Sat, 16 May 2026 21:39:21 -0400
+Subject: [PATCH 2/5] dt-bindings: arm: qcom: Add ThinkPhone by motorola
+ (motorola-bronco)
+
+The ThinkPhone by motorola (motorola-bronco) is a smartphone released in 2023 featuring the SM8475 SoC.
+Since this is the first device featuring this SoC, add qcom,sm8475 and qcom,sm8450 consts as well.
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index a7157795870c..c7d039ce2a18 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1210,6 +1210,12 @@ properties:
+               - sony,pdx224
+           - const: qcom,sm8450
+ 
++      - items:
++          - enum:
++              - motorola,bronco
++          - const: qcom,sm8475
++          - const: qcom,sm8450
++
+       - items:
+           - enum:
+               - qcom,sm8550-hdk
+-- 
+2.56.1
+

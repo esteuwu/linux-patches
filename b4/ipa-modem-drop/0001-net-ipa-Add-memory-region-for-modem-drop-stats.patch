@@ -1,0 +1,46 @@
+From 1dd835b7d96dadd276f5cd22ec596c216d395796 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Tue, 1 Dec 2026 09:06:37 -0300
+Subject: [PATCH 1/2] net: ipa: Add memory region for modem drop stats
+
+From IPA v5.0 onwards, two memory regions for drop stats exist: one for
+the AP (that is, the driver) and one for the modem (Q6).
+This patch declares this memory region and only allows its presence if
+the IPA version is >=5.0.
+
+To: Alex Elder <elder@kernel.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@google.com>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Nazar Kompanets <xlie7669@gmail.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: phone-devel@vger.kernel.org
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+
+---
+Changes in v2:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v1: https://patch.msgid.link/20260909-ipa-modem-drop-v1-1-0c9664f09c4a@proton.me
+
+--- b4-submit-tracking ---
+# This section is used internally by b4 prep for tracking purposes.
+{
+  "series": {
+    "revision": 2,
+    "change-id": "20261201-ipa-modem-drop-cde994af3db8",
+    "prefixes": [],
+    "presubject": "",
+    "history": {
+      "v1": [
+        "20260909-ipa-modem-drop-v1-1-0c9664f09c4a@proton.me"
+      ]
+    }
+  }
+}
+-- 
+2.56.1
+

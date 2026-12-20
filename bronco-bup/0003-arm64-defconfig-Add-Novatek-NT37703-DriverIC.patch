@@ -1,0 +1,25 @@
+From 2b58e7da718a907389212da938efad8dbfcee34d Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Sun, 31 May 2026 16:54:05 -0400
+Subject: [PATCH 3/5] arm64: defconfig: Add Novatek NT37703 DriverIC
+
+This DriverIC is used in motorola-bronco. Add it as a module.
+---
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 9c5b64f34a22..66011055327a 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1038,6 +1038,7 @@ CONFIG_DRM_PANEL_KHADAS_TS050=m
+ CONFIG_DRM_PANEL_MANTIX_MLAF057WE51=m
+ CONFIG_DRM_PANEL_NOVATEK_NT36672A=m
+ CONFIG_DRM_PANEL_NOVATEK_NT36672E=m
++CONFIG_DRM_PANEL_NOVATEK_NT37703=m
+ CONFIG_DRM_PANEL_NOVATEK_NT37705=m
+ CONFIG_DRM_PANEL_NOVATEK_NT37801=m
+ CONFIG_DRM_PANEL_RAYDIUM_RM67191=m
+-- 
+2.56.1
+

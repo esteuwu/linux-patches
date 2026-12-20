@@ -1,0 +1,26 @@
+From 4584a3b9bce282b7d1d8b33db93b0b0328f678d0 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Wed, 1 Jul 2026 22:25:58 -0400
+Subject: [PATCH 4/5] firmware: qcom: scm: Allow QSEECOM on ThinkPhone by
+ motorola
+
+While this device doesn't have UEFI settings per se (therefore the uefisecapp TA is useless in this case), this allows the QSEE interface to be exposed.
+---
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index fa94eaa020c3..50c7a7fe78f4 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2259,6 +2259,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "microsoft,romulus13", },
+ 	{ .compatible = "microsoft,romulus15", },
+ 	{ .compatible = "microsoft,surface-laptop-8-13p8", },
++	{ .compatible = "motorola,bronco", },
+ 	{ .compatible = "qcom,glymur-crd" },
+ 	{ .compatible = "qcom,glymur-qcb" },
+ 	{ .compatible = "qcom,hamoa-iot-evk" },
+-- 
+2.56.1
+

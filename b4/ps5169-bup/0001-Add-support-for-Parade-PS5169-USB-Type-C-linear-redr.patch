@@ -1,0 +1,90 @@
+From 2be405a3527c0f73fa783abdc5b6d6d63385d5e2 Mon Sep 17 00:00:00 2001
+From: Esteban Urrutia <esteuwu@proton.me>
+Date: Tue, 1 Dec 2026 09:09:36 -0300
+Subject: [PATCH 1/3] Add support for Parade PS5169 USB Type-C linear redriver
+
+The Parade PS5169 is an USB Type-C linear redriver capable of handling:
+- Two-lane USB 3.2 Gen2x2, at 10Gb/s
+- Four-lane DP 1.4, at HBR3 (8.1Gb/s)
+- Two-lane USB 3.2 Gen2x2, at 10Gb/s AND two-lane DP 1.4, at HBR3
+(8.1Gb/s)
+
+This redriver features programmable equalization and gain settings.
+This series also future-proofs the binding and adds support for the
+Parade PS5170.
+Unlike PS5169, PS5170 embeds the AUX switch into the redriver.
+
+The PS5169 redriver is found in the Motorola ThinkPhone by motorola,
+device in which this driver was tested on.
+
+Given Parade does not publish datasheets for their redrivers/retimers,
+this implementation is based on downstream drivers.
+Most of my work is based on [1], while registers were decoded from other
+implementations, such as [2] and [3].
+
+Switch/retimer set functions were adapted from NB7VPQ904M/PTN36502
+implementations.
+
+[1] https://github.com/LineageOS/android_kernel_motorola_sm8475/blob/lineage-22.2/drivers/usb/misc/ssusb-redriver-ps5169.c
+[2] https://github.com/ilsubyeega/tb321fu-zui16/blob/main/kernel-6.1.68/kernel/drivers/usb/redriver/ps5169.c
+[3] https://github.com/ferstar/xiaomi_xaga_kernel/blob/mglru/drivers/misc/mediatek/typec/mux/ps5170.c
+
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: phone-devel@vger.kernel.org
+Signed-off-by: Esteban Urrutia <esteuwu@proton.me>
+
+---
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://patch.msgid.link/20260810-ps5169-bup-v3-0-a2178b2834d7@proton.me
+
+Changes in v3:
+- Change data type for equalization level.
+- Fix port refs in DT. (Krzysztof)
+- Normalize DT syntax.
+- Normalize register and respective bit/mask/value defines/names.
+- Properly handle if-then condition in DT. (Krzysztof)
+- Properly handle mutex init.
+- Remove parade,aux-rx-data-reverse.
+  - Will be added back when its effects can be properly described.
+  - Related registers have been kept.
+- Use -db instead of -level for equalization properties. (Krzysztof)
+- Use __le16 data type instead of using the cpu_to_le16() macro.
+- Link to v2: https://patch.msgid.link/20260729-ps5169-bup-v2-0-203b0a49881a@proton.me
+
+Changes in v2:
+- Fix valid issues raised by Sashiko
+- Link to v1: https://patch.msgid.link/20260727-ps5169-bup-v1-0-c76a8ef3b239@proton.me
+
+--- b4-submit-tracking ---
+# This section is used internally by b4 prep for tracking purposes.
+{
+  "series": {
+    "revision": 4,
+    "change-id": "20261201-ps5169-bup-27fea6f2597f",
+    "prefixes": [],
+    "presubject": "",
+    "history": {
+      "v1": [
+        "20260727-ps5169-bup-v1-0-c76a8ef3b239@proton.me"
+      ],
+      "v2": [
+        "20260729-ps5169-bup-v2-0-203b0a49881a@proton.me"
+      ],
+      "v3": [
+        "20260810-ps5169-bup-v3-0-a2178b2834d7@proton.me"
+      ]
+    }
+  }
+}
+-- 
+2.56.1
+
