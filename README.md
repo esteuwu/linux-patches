@@ -1,3 +1,7 @@
+# **This repository is abandoned (for now)**
+I got burned out sending too many commits upstream. Some successfully made their way upstream, while others need further corrections.
+I may or may not continue working on this in the future. Hopefully I do!
+
 # Work in progress
 - b4/nt37703-bup: Patches to support the panel found in motorola-bronco
   - v1 sent upstream, 0/2 reviewed
